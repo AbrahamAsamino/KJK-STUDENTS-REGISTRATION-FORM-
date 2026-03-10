@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KJK Secondary School Management</title>
+
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<h1>Kanu Jilo Kanu Secondary School</h1>
+<p>Student Management System</p>
+</header>
+
+<div class="container">
+
+<div id="auth-section">
+<h2 id="auth-title">Login</h2>
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+<button class="btn-add" onclick="handleAuth()">Submit</button>
+<p style="text-align:center">
+<a href="#" onclick="toggleAuthMode()" id="toggle-link">Create an Account</a>
+</p>
+</div>
+
+<div id="main-dashboard" class="hidden">
+
+<div class="stats-grid">
+<div class="stat-card">Total Students: <span id="total-count">0</span></div>
+<div class="stat-card">Male: <span id="male-count">0</span></div>
+<div class="stat-card">Female: <span id="female-count">0</span></div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Student Registration</h3>
+
+<form id="student-form">
+
+<input type="hidden" id="edit-index">
+
+<label>Registration Date</label>
+<input type="date" id="regDate" required>
+
+<input type="text" id="studentID" placeholder="Student ID (KJK01...)" required>
+
+<input type="text" id="fullName" placeholder="Student Full Name" required>
+
+<select id="sex">
+<option value="Male">Male</option>
+<option value="Female">Female</option>
+</select>
+
+<input type="number" id="age" placeholder="Age" required>
+
+<input type="number" step="0.01" id="average" placeholder="Average Grade" required>
+
+<input type="tel" id="phone" placeholder="Phone Number" required>
+
+<input type="text" id="parentName" placeholder="Parent Full Name" required>
+
+<input type="tel" id="parentPhone" placeholder="Parent Phone Number" required>
+
+<input type="number" id="yearAttended" placeholder="Year of Attended" required>
+
+<select id="gradeStream">
+<option value="Grade 9">Grade 9</option>
+<option value="Grade 10">Grade 10</option>
+<option value="Grade 11 Natural Science">Grade 11 Natural Science</option>
+<option value="Grade 11 Social Science">Grade 11 Social Science</option>
+<option value="Grade 12 Natural Science">Grade 12 Natural Science</option>
+<option value="Grade 12 Social Science">Grade 12 Social Science</option>
+</select>
+
+<button type="submit" class="btn-add" id="submit-btn">Add Student</button>
+
+</form>
+
+<hr>
+
+<button class="btn-export" onclick="exportToExcel()">Export to Excel</button>
+
+<input type="file" id="importFile" class="hidden" accept=".xlsx, .xls" onchange="importExcel(event)">
+
+<button class="btn-import" onclick="document.getElementById('importFile').click()">Import Excel</button>
+
+</div>
+
+<div class="card">
+
+<h3>Student Records</h3>
+
+<div style="display:flex; gap:10px; margin-bottom:15px;">
+<input type="text" id="search" placeholder="Search by Name/ID..." onkeyup="renderTable()">
+
+<select id="filterGrade" onchange="renderTable()">
+<option value="">All Grades</option>
+<option value="Grade 9">Grade 9</option>
+<option value="Grade 10">Grade 10</option>
+<option value="Grade 11 Natural Science">Grade 11 Natural Science</option>
+<option value="Grade 11 Social Science">Grade 11 Social Science</option>
+<option value="Grade 12 Natural Science">Grade 12 Natural Science</option>
+<option value="Grade 12 Social Science">Grade 12 Social Science</option>
+</select>
+</div>
+
+<div class="table-container">
+
+<table id="student-table">
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Sex</th>
+<th>Grade</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="student-tbody"></tbody>
+
+</table>
+
+</div>
+
+<h3>Daily Statistics</h3>
+
+<table id="stats-table">
+
+<thead>
+<tr>
+<th>Date</th>
+<th>Male</th>
+<th>Female</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody id="stats-tbody"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+<p>Developed by <strong>Teacher Abraham Asamino</strong></p>
+<p>Year: 2018/2028 | Phone: 0935909594</p>
+<p>Email: abrahamasamino@gmail.com | Address: Teltele, Borana, Ethiopia</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
